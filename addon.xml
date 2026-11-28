@@ -1,4 +1,4 @@
-﻿<addon id="script.oneplay.server" name="Oneplay Server" provider-name="waladir" version="2.2.2">
+﻿<addon id="script.oneplay.server" name="Oneplay Server" provider-name="waladir" version="2.2.3">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
     <import addon="script.module.bottle"/>
@@ -16,6 +16,10 @@ Playlist: http://&lt;server&gt;:&lt;port&gt;/playlist
     <platform>all</platform>
     <source>https://github.com/waladir/script.oneplay.server</source>
     <news>
+v2.2.3 (28.11.2026)
+- vylepšení detekce MD v EPG
+- přidání basic autentizace do URL url streamu
+
 v2.2.2 (2.10.2026)
 - doplnění závislosti pro Kodi
 - úprava detekce MD v EPG
@@ -29,9 +33,6 @@ v2.2.0 (1.10.2026)
 
 V2.1.9 (28.9.2026)
 - nastavení timeoutu na vlákna webserveru
-
-V2.1.8 (25.9.2026)
-- oprava přehrávání z webu
     </news>
     <assets>
         <icon>icon.png</icon>

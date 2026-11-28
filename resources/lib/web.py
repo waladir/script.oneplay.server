@@ -165,7 +165,7 @@ def playlist(group_name=None):
     headers = {'User-Agent': API().UA, 'Accept-Encoding': 'gzip, deflate, br, zstd', 'Accept': '*/*'}
     encoded_headers = urlencode(headers)
     channels = load_channels()
-    base_url = get_base_url()
+    base_url = get_base_url(include_auth=True)
     output = '#EXTM3U x-tvg-url="' + base_url + '/epg"\n'
     group_string = f' group-title="{group_name}"' if group_name else ''
     remove_hd = get_config_value('odstranit_hd') in (1, '1', 'true')
@@ -188,7 +188,7 @@ def playlist(group_name=None):
 def playlist_tvheadend():
     user_agent = API().UA
     channels = load_channels()
-    base_url = get_base_url()
+    base_url = get_base_url(include_auth=True)
     output = '#EXTM3U x-tvg-url="' + base_url + '/epg"\n'
     ffmpeg = get_config_value('cesta_ffmpeg') or '/usr/bin/ffmpeg'
     remove_hd = get_config_value('odstranit_hd') in (1, '1', 'true')
