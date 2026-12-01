@@ -161,7 +161,7 @@ def epg_channel(channel_id, day_offset):
 
 @route('/playlist')
 @route('/playlist/group/<group_name>')
-def playlist(group_name=None):
+def playlist(group_name=None, kodiprops=True):
     headers = {'User-Agent': API().UA, 'Accept-Encoding': 'gzip, deflate, br, zstd', 'Accept': '*/*'}
     encoded_headers = urlencode(headers)
     channels = load_channels()
@@ -175,14 +175,19 @@ def playlist(group_name=None):
             logo = channel.get('logo') or ''
             channel_name = channel['name'].replace(' HD', '') if remove_hd else channel['name']
             output += '#EXTINF:-1 provider="Oneplay" tvg-chno="' + str(channel['channel_number']) + '" tvg-name="' + channel_name + '" tvg-logo="' + logo + '"' + group_string + ' catchup-days="7" catchup="shift", ' + channel_name + '\n'
-            output += '#KODIPROP:inputstream.adaptive.stream_headers=' + encoded_headers + '\n'
-            output += '#KODIPROP:inputstream.adaptive.manifest_headers=' + encoded_headers + '\n'
+            if kodiprops:
+                output += '#KODIPROP:inputstream.adaptive.stream_headers=' + encoded_headers + '\n'
+                output += '#KODIPROP:inputstream.adaptive.manifest_headers=' + encoded_headers + '\n'
             if not use_numbers:
                 output += base_url + '/play/' + quote(channel_name.replace('/', 'sleš')) + '.m3u8\n'
             else:
                 output += base_url + '/play_num/' + str(channel['channel_number']) + '.m3u8\n'
     response.content_type = 'text/plain; charset=UTF-8'
     return output
+
+@route('/playlist/nonkodi')
+def playlist_nonkodi():
+    return playlist(group_name=None, kodiprops=False)
 
 @route('/playlist/tvheadend')
 def playlist_tvheadend():
@@ -396,6 +401,7 @@ def page():
     player_enabled = auth_enabled or not warning
     base_url_with_auth = get_base_url(include_auth = True)
     playlist_url = base_url_with_auth + '/playlist'
+    playlist_nonkodi_url = base_url_with_auth + '/playlist/nonkodi'
     playlist_tvheadend_url = base_url_with_auth + '/playlist/tvheadend'
     epg_url = base_url_with_auth + '/epg'
     playlist = []
@@ -427,6 +433,7 @@ def page():
         message=message,
         warning=warning,
         playlist_url=playlist_url,
+        playlist_nonkodi_url=playlist_nonkodi_url,
         playlist_tvheadend_url=playlist_tvheadend_url,
         epg_url=epg_url,
         playlist=playlist,

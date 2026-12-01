@@ -37,6 +37,9 @@ EPG lze pak stáhnout z http://<adresa nebo jméno serveru>:<port (defaultně 80
 Na http://<adresa nebo jméno serveru>:<port (defaultně 8082)>, např. http://127.0.0.1:8082 je možné stiskem tlačítka vynutit načtení kanálů nebo vytvotvoření nové sessiony.
 
 <b><u>Změny</u></b>
+v2.2.4 (1.12.2026)
+- přidání playlistu bez KODIPROPS (/playlist/nonkodi)
+
 v2.2.3 (28.11.2026)
 - vylepšení detekce MD v EPG
 - přidání basic autentizace do URL url streamu
@@ -51,6 +54,3 @@ v2.2.1 (1.10.2026)
 v2.2.0 (1.10.2026)
 - úprava volání API
 - změny v API Oneplay
-
-V2.1.9 (28.9.2026)
-- nastavení timeoutu na vlákna webserveru

@@ -552,6 +552,13 @@
               </div>
             </div>
             <div class="config-row">
+              <span class="config-key">M3U Playlist bez KODIPROPS</span>
+              <div class="link-item">
+                <a href="{{ playlist_nonkodi_url }}" target="_blank">{{ playlist_nonkodi_url }}</a>
+                <button class="copy-btn" onclick="copyText('{{ playlist_nonkodi_url }}', this)">Kopírovat</button>
+              </div>
+            </div>
+            <div class="config-row">
               <span class="config-key">TVheadend Playlist</span>
               <div class="link-item">
                 <a href="{{ playlist_tvheadend_url }}" target="_blank">{{ playlist_tvheadend_url }}</a>
