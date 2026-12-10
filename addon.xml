@@ -1,4 +1,4 @@
-﻿<addon id="script.oneplay.server" name="Oneplay Server" provider-name="waladir" version="2.2.4">
+﻿<addon id="script.oneplay.server" name="Oneplay Server" provider-name="waladir" version="2.2.5">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
     <import addon="script.module.bottle"/>
@@ -16,6 +16,9 @@ Playlist: http://&lt;server&gt;:&lt;port&gt;/playlist
     <platform>all</platform>
     <source>https://github.com/waladir/script.oneplay.server</source>
     <news>
+v2.2.5 (10.12.2026)
+- změna API
+
 v2.2.4 (1.12.2026)
 - přidání playlistu bez KODIPROPS (/playlist/nonkodi)
 
@@ -29,10 +32,6 @@ v2.2.2 (2.10.2026)
 
 v2.2.1 (1.10.2026)
 - oprava překlepu
-    
-v2.2.0 (1.10.2026)
-- úprava volání API
-- změny v API Oneplay
     </news>
     <assets>
         <icon>icon.png</icon>
